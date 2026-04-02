@@ -1,6 +1,6 @@
 ---
 name: minimax-music-gen
-description: Use when generating music via MiniMax API. Triggers on "generate music", "make a song", "create music", "instrumental", "music cover", "翻唱". Core API layer with 3 modes - vocal, cover, instrumental. Called directly or by minimax-music-play skill.
+description: Use when generating music via MiniMax API. Triggers on "generate music", "make a song", "create music", "instrumental", "music cover", "cover song". Core API layer with 3 modes - vocal, cover, instrumental. Called directly or by minimax-music-play skill.
 ---
 
 # MiniMax Music Generation (Core API Layer)
@@ -65,7 +65,7 @@ Authorization: Bearer {api_key}
 
 ---
 
-## Mode 1: Vocal (有人声歌曲)
+## Mode 1: Vocal
 
 Generate songs with singing. Lyrics can be user-provided, auto-generated via Lyrics API, or built-in optimizer.
 
@@ -131,7 +131,7 @@ resp = requests.post(
 
 ---
 
-## Mode 2: Cover (翻唱) [PENDING: waiting for cover API]
+## Mode 2: Cover [PENDING: waiting for cover API]
 
 Re-create a song in a different style or with a different voice.
 
@@ -142,11 +142,11 @@ Re-create a song in a different style or with a different voice.
 2. Specify target style/voice
 3. Generate cover version
 
-**Placeholder — do not call. Tell user:** "Cover 功能的 API 还未上线，上线后会第一时间支持。"
+**Placeholder — do not call. Tell user:** "The Cover API is not yet available. This mode will be supported as soon as the API launches."
 
 ---
 
-## Mode 3: Instrumental (纯音乐)
+## Mode 3: Instrumental
 
 Generate music without vocals. Only supported by `music-2.5+` model.
 

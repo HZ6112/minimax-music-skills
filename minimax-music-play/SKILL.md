@@ -1,6 +1,6 @@
 ---
 name: minimax-music-play
-description: Use when user wants creative music workflows beyond basic generation. Triggers on "code to music", "把代码变成音乐", "精细化prompt", "music playlist", "个性化歌单", "翻唱模版", "cover template", "推荐音乐风格". Creative layer that calls minimax-music-gen for actual generation.
+description: Use when user wants creative music workflows beyond basic generation. Triggers on "code to music", "refine prompt", "music playlist", "personalized playlist", "cover template", "recommend music style". Creative layer that calls minimax-music-gen for actual generation.
 ---
 
 # MiniMax Music Play (Creative Workflows)
@@ -34,7 +34,7 @@ digraph play_select {
 
 ---
 
-## Play 1: Prompt Crafter (精细化 Prompt)
+## Play 1: Prompt Crafter
 
 Help users who don't know what they want or want to refine their description into a high-quality music prompt.
 
@@ -44,12 +44,12 @@ Help users who don't know what they want or want to refine their description int
 
    | Dimension | Example options |
    |-----------|----------------|
-   | Mood | 欢快、伤感、激昂、放松、神秘 |
+   | Mood | Happy, Sad, Energetic, Relaxing, Mysterious |
    | Genre | Pop, Rock, Jazz, Electronic, Classical, R&B, Hip-hop, Folk |
    | Tempo | Slow ballad, Medium groove, Fast energetic |
    | Instruments | Piano, Guitar, Synth, Orchestra, Drums, Bass |
-   | Scene | 开车兜风、深夜独处、咖啡厅、健身、电影配乐 |
-   | Reference | "类似周杰伦的风格" / "像 Coldplay 那种感觉" |
+   | Scene | Road trip, Late night, Coffee shop, Workout, Film score |
+   | Reference | "Similar to Coldplay" / "Like a Tatsuro Yamashita vibe" |
 
 2. **Compose prompt** — Combine dimensions into a structured prompt:
    ```
@@ -62,7 +62,7 @@ Help users who don't know what they want or want to refine their description int
 4. **Generate** — Call `minimax-music-gen` with the finalized prompt.
 
 ### Key Principle
-Use AskUserQuestion with **concrete style presets** as options (not "我来描述"). Users who want custom input will naturally use "Other".
+Use AskUserQuestion with **concrete style presets** as options. Users who want custom input will naturally use "Other".
 
 ---
 
@@ -103,7 +103,7 @@ Transform a code repository's characteristics into music.
 
 ---
 
-## Play 3: Cover Templates (模版玩法) [PENDING: waiting for cover API]
+## Play 3: Cover Templates [PENDING: waiting for cover API]
 
 Pre-built style templates for covering songs in different genres.
 
@@ -113,12 +113,12 @@ Pre-built style templates for covering songs in different genres.
 
 | Template | Prompt Style | Description |
 |----------|-------------|-------------|
-| Acoustic Unplugged | acoustic guitar, warm vocals, intimate | 不插电版本 |
-| 80s Retro | 80s synth, drum machine, reverb | 复古翻唱 |
-| Lo-fi Chill | lo-fi beats, vinyl crackle, mellow | 慢节奏放松版 |
-| Orchestra Epic | full orchestra, cinematic, dramatic | 管弦乐版本 |
-| Jazz Lounge | jazz piano, upright bass, smooth | 爵士风翻唱 |
-| EDM Club | electronic, heavy bass, club energy | 电子舞曲版 |
+| Acoustic Unplugged | acoustic guitar, warm vocals, intimate | Stripped-down acoustic version |
+| 80s Retro | 80s synth, drum machine, reverb | Retro synthwave cover |
+| Lo-fi Chill | lo-fi beats, vinyl crackle, mellow | Relaxed lo-fi version |
+| Orchestra Epic | full orchestra, cinematic, dramatic | Orchestral arrangement |
+| Jazz Lounge | jazz piano, upright bass, smooth | Jazz-style cover |
+| EDM Club | electronic, heavy bass, club energy | Electronic dance remix |
 
 ### Expected Workflow (once API available)
 1. User provides source audio or song reference
@@ -126,7 +126,7 @@ Pre-built style templates for covering songs in different genres.
 3. Call cover API with source + template prompt
 4. Save and play result
 
-**Placeholder — tell user:** "Cover 模版功能等 API 上线后即可使用，模版已准备好。"
+**Placeholder — tell user:** "Cover templates are ready but the Cover API is not yet available. This will work as soon as the API launches."
 
 ---
 
